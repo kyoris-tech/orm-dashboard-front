@@ -3,7 +3,10 @@ import { Copyright } from 'lucide-react';
 import { LandingNav } from './LandingNav';
 import { GlowOrb } from './GlowOrb';
 import { CapabilityOrbit } from './CapabilityOrbit';
+import { HowItWorksSection } from './HowItWorksSection';
 import { PlanPricingSection } from './PlanPricingSection';
+import { FreeTrialButton } from './FreeTrialButton';
+import { WhatsAppFloatingButton } from './WhatsAppFloatingButton';
 
 export function LandingView() {
   return (
@@ -19,12 +22,15 @@ export function LandingView() {
           <div className="relative z-10 flex flex-col items-center gap-6 max-w-2xl">
             <h1 className="text-4xl md:text-6xl font-bold tracking-tight">Orm Intelligence</h1>
             <p className="text-base md:text-lg text-white/70">Descubra uma forma inteligente de analisar candidatos para sua empresa</p>
-            <Link
-              href="/login"
-              className="px-8 py-3 rounded-full bg-accent text-white font-semibold hover:bg-accent-dark transition"
-            >
-              Conhecer o Sistema
-            </Link>
+            <div className="flex flex-col sm:flex-row items-center gap-3">
+              <Link
+                href="/login"
+                className="px-8 py-3 rounded-full bg-accent text-white font-semibold hover:bg-accent-dark transition"
+              >
+                Conhecer o Sistema
+              </Link>
+              <FreeTrialButton />
+            </div>
           </div>
         </div>
       </section>
@@ -46,8 +52,13 @@ export function LandingView() {
         </div>
       </section>
 
+      <section id="como-funciona" className="min-h-screen flex flex-col justify-center items-center px-6 py-24 bg-[#05070c] border-t border-white/5">
+        <HowItWorksSection />
+      </section>
+
       <section id="planos" className="min-h-screen flex flex-col justify-center items-center px-6 py-24 bg-[#05070c] border-t border-white/5">
         <PlanPricingSection />
+        <FreeTrialButton className="mt-12" />
       </section>
 
       <section id="sobre" className="min-h-screen flex flex-col justify-center items-center gap-10 px-6 py-24 bg-[#0a0f18] border-t border-white/5 text-center">
@@ -59,14 +70,25 @@ export function LandingView() {
           </p>
         </div>
 
-        <Link
-          href="/login"
-          className="px-8 py-3 rounded-full bg-accent text-white font-semibold hover:bg-accent-dark transition"
-        >
-          Conhecer o Sistema
-        </Link>
+        <div className="flex flex-col sm:flex-row items-center gap-3">
+          <Link
+            href="/login"
+            className="px-8 py-3 rounded-full bg-accent text-white font-semibold hover:bg-accent-dark transition"
+          >
+            Conhecer o Sistema
+          </Link>
+          <FreeTrialButton />
+        </div>
 
-        <div className="flex flex-col items-center gap-1 text-white/40 mt-10">
+        <p className="max-w-xl text-sm text-white/50 leading-relaxed mt-6">
+          Uma plataforma da{' '}
+          <a href="https://kyoristech.com" target="_blank" rel="noopener noreferrer" className="font-semibold text-white/70 hover:text-accent transition">
+            Kyoris Tech
+          </a>
+          , empresa que transforma ideias em produtos digitais, combinando estratégia, design e engenharia.
+        </p>
+
+        <div className="flex flex-col items-center gap-1 text-white/40 mt-4">
           <div className="flex items-center gap-1">
             <Copyright size={16} />
             <span className="font-semibold text-sm">Orm. All rights reserved</span>
@@ -91,6 +113,8 @@ export function LandingView() {
           </a>
         </div>
       </section>
+
+      <WhatsAppFloatingButton />
     </div>
   );
 }
