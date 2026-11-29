@@ -1,4 +1,4 @@
-import { BrainCircuit, Briefcase, CircleFadingArrowUp, Workflow } from 'lucide-react';
+import { BrainCircuit, Briefcase, CircleFadingArrowUp, Link2, UserCheck, Workflow } from 'lucide-react';
 import { FEATURE_LABELS } from '@/features/plan/labels';
 import type { LucideIcon } from 'lucide-react';
 import type { PlanFeature } from '@/types/company';
@@ -34,6 +34,35 @@ export const CAPABILITIES: readonly CapabilityCopy[] = [
     title: 'Processos Seletivos',
     caption: 'Do início ao fim',
     description: 'Acompanhe cada etapa da contratação em um só lugar, do primeiro contato à contratação final.',
+  },
+];
+
+export interface StepCopy {
+  icon: LucideIcon;
+  title: string;
+  description: string;
+}
+
+export const HOW_IT_WORKS_STEPS: readonly StepCopy[] = [
+  {
+    icon: Link2,
+    title: 'Publique a vaga',
+    description: 'Cadastre a vaga e compartilhe o link público, ou deixe-a privada e envie só para quem você escolher.',
+  },
+  {
+    icon: CircleFadingArrowUp,
+    title: 'Receba os currículos',
+    description: 'Candidatos se inscrevem pelo link, e você ainda pode importar currículos em lote, em PDF ou Word.',
+  },
+  {
+    icon: BrainCircuit,
+    title: 'A IA analisa por você',
+    description: 'A Orm lê cada currículo, organiza os dados e mostra a aderência de cada candidato à vaga.',
+  },
+  {
+    icon: UserCheck,
+    title: 'Conduza e contrate',
+    description: 'Monte o processo seletivo, acompanhe as etapas com a equipe e conclua com a contratação.',
   },
 ];
 
