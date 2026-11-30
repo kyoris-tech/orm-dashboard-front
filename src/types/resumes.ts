@@ -15,6 +15,7 @@ export interface ResumeEducation {
 export interface ResumeLocation {
   city?: string;
   state?: string;
+  neighborhood?: string;
 }
 
 export interface ResumeAiData {
@@ -77,6 +78,10 @@ export interface ResumeSearchFilters {
   city?: string;
   degree?: string;
   languages?: string;
+  neighborhood?: string;
+  salaryMax?: string;
+  availability?: string;
+  cnh?: string;
   confidenceMin?: string;
   page: number;
   pageSize: number;

@@ -30,11 +30,22 @@ export interface SelectionProcessSummary {
   };
 }
 
+export type MatchCriterionKind = 'requirement' | 'differential';
+
+export interface MatchCriterionDetail {
+  term: string;
+  kind: MatchCriterionKind;
+  weight: number;
+  matched: boolean;
+}
+
 export interface SelectionProcessCandidateEntry {
   id: string;
   resumeId: string;
   addedAt: string;
   matchScore: number | null;
+  /** Presente quando o processo tem vaga vinculada: o que o candidato atendeu e o que faltou. */
+  matchDetails?: MatchCriterionDetail[];
   resume: ResumeListItem;
 }
 

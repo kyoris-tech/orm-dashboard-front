@@ -13,6 +13,10 @@ const EMPTY_FILTERS: CandidateFiltersState = {
   degree: '',
   city: '',
   languages: '',
+  neighborhood: '',
+  salaryMax: '',
+  availability: '',
+  cnh: '',
 };
 
 export interface AnalyzeSectionProps {

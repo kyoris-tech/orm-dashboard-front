@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { GraduationCap, HatGlasses, Languages, Lightbulb, MapPin } from 'lucide-react';
+import { Banknote, CarFront, Clock, GraduationCap, HatGlasses, Home, Languages, Lightbulb, MapPin } from 'lucide-react';
 import { SearchInput } from '@/components/ui/SearchInput';
 import { FilterButton } from './FilterButton';
 import type { CandidateFiltersState } from '../types';
@@ -22,6 +22,10 @@ const FILTER_CONFIGS = [
   { key: 'degree', label: 'Escolaridade', icon: GraduationCap, placeholder: 'Ex: Ciência da Computação' },
   { key: 'city', label: 'Localidade', icon: MapPin, placeholder: 'Ex: São Paulo, Diadema' },
   { key: 'languages', label: 'Idiomas', icon: Languages, placeholder: 'Ex: Inglês, Espanhol' },
+  { key: 'neighborhood', label: 'Bairro', icon: Home, placeholder: 'Ex: Centro, Vila Mariana' },
+  { key: 'salaryMax', label: 'Pretensão até', icon: Banknote, placeholder: 'Valor máximo em R$. Ex: 3500' },
+  { key: 'availability', label: 'Disponibilidade', icon: Clock, placeholder: 'Ex: Imediata, Noturno' },
+  { key: 'cnh', label: 'CNH', icon: CarFront, placeholder: 'Categoria. Ex: B, D' },
 ] as const;
 
 export function FiltersBar({ filters, appliedFilters, search, onFilterChange, onApplyFilter, onClearFilter, onSearchChange }: FiltersBarProps) {

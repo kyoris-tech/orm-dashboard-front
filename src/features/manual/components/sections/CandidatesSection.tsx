@@ -35,11 +35,16 @@ export function CandidatesSection({ isAdmin }: ManualContentProps) {
         </p>
       </ManualCallout>
 
-      <h3>Os cinco filtros</h3>
+      <h3>Os filtros</h3>
 
       <p>
-        Abaixo da busca há cinco filtros: <strong>Habilidades</strong>, <strong>Cargo</strong>,{' '}
-        <strong>Escolaridade</strong>, <strong>Localidade</strong> e <strong>Idiomas</strong>.
+        Abaixo da busca há nove filtros: <strong>Habilidades</strong>, <strong>Cargo</strong>,{' '}
+        <strong>Escolaridade</strong>, <strong>Localidade</strong>, <strong>Idiomas</strong>,{' '}
+        <strong>Bairro</strong>, <strong>Pretensão até</strong> (valor máximo em reais),{' '}
+        <strong>Disponibilidade</strong> e <strong>CNH</strong> (categoria, como B ou D). Bairro, pretensão,
+        disponibilidade e CNH só funcionam em currículos importados depois desta atualização, porque
+        dependem de campos que a Orm passou a extrair agora. A Orm também entende variações de
+        nome, como ReactJS e React.
         Diferente da busca, cada um procura apenas no seu próprio campo — use-os quando quiser
         precisão em vez de abrangência.
       </p>

@@ -56,9 +56,11 @@ export function JobOpeningsSection() {
       <ManualCallout title="Requisitos e diferenciais fazem mais do que informar">
         <p>
           Eles alimentam o cálculo de aderência das candidaturas. Quando alguém se inscreve pelo
-          link, a Orm compara o currículo com essas listas e já mostra o percentual. Requisitos e
-          diferenciais têm o mesmo peso: cada item atendido conta igual, então o percentual é a
-          fração de itens da lista (requisitos + diferenciais) que o currículo atende.
+          link, a Orm compara o currículo com essas listas e já mostra o percentual. Requisitos pesam
+          mais que diferenciais: um requisito atendido vale 3 pontos e um diferencial vale 1. O
+          percentual é a soma dos pontos atendidos sobre o total possível. A Orm entende variações
+          (ReactJS e React, &ldquo;empilhadeira&rdquo; e &ldquo;operador de empilhadeira&rdquo;). No processo seletivo, o
+          botão <strong>Por que essa nota?</strong> mostra o que o candidato atendeu e o que faltou.
         </p>
       </ManualCallout>
 
