@@ -32,6 +32,10 @@ export const queryKeys = {
     all: ['audit-logs'] as const,
     list: (params: PaginationParams & { entityType?: string } = {}) => [...queryKeys.auditLogs.all, 'list', params] as const,
   },
+  reports: {
+    all: ['reports'] as const,
+    recruitment: () => [...queryKeys.reports.all, 'recruitment'] as const,
+  },
   plan: {
     all: ['plan'] as const,
     mine: () => [...queryKeys.plan.all, 'mine'] as const,

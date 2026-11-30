@@ -7,6 +7,7 @@ import { RankedBarChart } from '@/components/ui/charts/RankedBarChart';
 import { Text } from '@/components/ui/Text';
 import { useResumesMetricsQuery } from '../hooks/use-resumes-metrics-query';
 import { RecruitmentMetricsSection } from './RecruitmentMetricsSection';
+import { AdvancedReportsSection } from '@/features/reports/components/AdvancedReportsSection';
 import { PlanFeatureGate } from '@/features/plan/components/PlanFeatureGate';
 
 export function MetricsView() {
@@ -75,6 +76,7 @@ export function MetricsView() {
 
       <PlanFeatureGate feature="reports">
         <RecruitmentMetricsSection />
+        <AdvancedReportsSection />
       </PlanFeatureGate>
     </div>
   );
