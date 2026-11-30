@@ -13,6 +13,10 @@ function average(values: number[]): number | null {
   return values.reduce((sum, value) => sum + value, 0) / values.length;
 }
 
+function roundToOneDecimal(value: number | null): number | null {
+  return value === null ? null : Math.round(value * 10) / 10;
+}
+
 function ratio(count: number, total: number): number | null {
   if (total === 0) {
     return null;
@@ -32,7 +36,7 @@ export function computeRecruitmentMetrics(processes: SelectionProcessSummary[]):
 
   const timeToHireDays = processes
     .filter((process) => process.status === 'CONCLUDED' && process.concludedAt)
-    .map((process) => dayjs(process.concludedAt).diff(dayjs(process.createdAt), 'day'));
+    .map((process) => dayjs(process.concludedAt).diff(dayjs(process.createdAt), 'day', true));
 
   const jobOpeningCandidateCounts = new Map<string, number>();
 
@@ -71,7 +75,7 @@ export function computeRecruitmentMetrics(processes: SelectionProcessSummary[]):
     conversionRate: ratio(concludedProcesses, totalProcesses),
     cancellationRate: ratio(cancelledProcesses, totalProcesses),
     averageCandidatesPerProcess: average(candidateCounts),
-    averageTimeToHireDays: average(timeToHireDays),
+    averageTimeToHireDays: roundToOneDecimal(average(timeToHireDays)),
     topJobOpenings,
     recentHires,
   };

@@ -4,4 +4,8 @@ export interface CandidateFiltersState {
   degree: string;
   city: string;
   languages: string;
+  neighborhood: string;
+  salaryMax: string;
+  availability: string;
+  cnh: string;
 }

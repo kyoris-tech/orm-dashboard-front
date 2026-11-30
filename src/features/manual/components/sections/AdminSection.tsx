@@ -56,12 +56,24 @@ export function AdminSection() {
         </p>
       </ManualCallout>
 
+      <h3>Exportar</h3>
+
+      <p>
+        Em <strong>Usuários</strong>, os botões <strong>Exportar CSV</strong> e{' '}
+        <strong>Exportar PDF</strong> baixam a lista de usuários. Em <strong>Métricas</strong>, o botão{' '}
+        <strong>Exportar relatório</strong> baixa os números do período escolhido (última semana, 15
+        dias ou último mês).
+      </p>
+
       <h3>Auditoria</h3>
 
       <p>
         Registra alterações de status e senha, mudanças em empresas, o ciclo de vida de vagas e
-        processos, e as ações sobre currículos — inclusive quem baixou qual PDF. É o que responde
-        “quem fez isso e quando”.
+        processos, e as ações sobre currículos — inclusive quem baixou qual PDF. Também entram as
+        mudanças de etapa de candidatos (com o motivo da reprovação), alterações de anotações e
+        etiquetas (sem copiar o texto), agendamento de entrevistas, mudança das etapas do processo, o
+        resultado pós-contratação e o código de acesso de vagas (só que foi definido, trocado ou
+        removido — nunca o código). É o que responde “quem fez isso e quando”.
       </p>
     </>
   );

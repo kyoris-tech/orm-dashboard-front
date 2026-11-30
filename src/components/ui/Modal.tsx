@@ -13,6 +13,8 @@ export interface ModalProps {
   isOpen: boolean;
   size?: ModalSize;
   className?: string;
+  /** Use em modais abertos por cima de telas cheias (z-index maior). */
+  elevated?: boolean;
   footer?: React.ReactNode;
   onClose?: () => void;
   children: React.ReactNode;
@@ -26,7 +28,7 @@ const SIZE_CLASSES: Record<ModalSize, string> = {
   lg: 'max-w-lg',
 };
 
-export function Modal({ isOpen, size = 'md', className, footer, onClose, children }: ModalProps) {
+export function Modal({ isOpen, size = 'md', className, elevated, footer, onClose, children }: ModalProps) {
   const pressStartedOnBackdrop = useRef(false);
 
   useEscapeToClose(isOpen, onClose);
@@ -36,7 +38,7 @@ export function Modal({ isOpen, size = 'md', className, footer, onClose, childre
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4"
+            className={cn('fixed inset-0 bg-black/50 flex items-center justify-center p-4', elevated ? 'z-[70]' : 'z-50')}
             onMouseDown={(event) => {
               pressStartedOnBackdrop.current = event.target === event.currentTarget;
             }}

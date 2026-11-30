@@ -24,6 +24,17 @@ export const ACTION_LABELS: Record<string, string> = {
   RESTORE: 'Restauração',
   DOWNLOAD: 'Download',
   UPDATE_PLAN: 'Alteração de plano',
+  CHANGE_VISIBILITY: 'Alteração de visibilidade',
+  ADD_CANDIDATE: 'Candidato adicionado',
+  MOVE_CANDIDATE: 'Mudança de etapa do candidato',
+  CHANGE_REJECTION_REASON: 'Alteração do motivo de reprovação',
+  UPDATE_CANDIDATE_NOTES: 'Alteração de anotações do candidato',
+  UPDATE_CANDIDATE_TAGS: 'Alteração de etiquetas do candidato',
+  SCHEDULE_INTERVIEW: 'Agendamento de entrevista',
+  UPDATE_STAGES: 'Alteração das etapas do processo',
+  ACCESS_CODE_SET: 'Código de acesso definido',
+  ACCESS_CODE_CHANGE: 'Código de acesso trocado',
+  ACCESS_CODE_REMOVE: 'Código de acesso removido',
 };
 
 export function entityTypeLabel(entityType: string): string {

@@ -28,7 +28,7 @@ export function HomeView() {
       )}
 
       {activeSection === 'proccess' && (
-        <section className="w-full max-w-6xl mx-auto">
+        <section className="w-full max-w-7xl mx-auto">
           <PlanFeatureGate feature="selectionProcesses">
             <SelectionProcessesTable />
           </PlanFeatureGate>
