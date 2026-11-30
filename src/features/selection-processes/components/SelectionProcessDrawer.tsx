@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Briefcase, Check, ChevronDown, Trophy, UserPlus, User, X, XCircle } from 'lucide-react';
+import { Briefcase, Check, ChevronDown, Kanban, Trophy, UserPlus, User, X, XCircle } from 'lucide-react';
 import { Drawer } from '@/components/ui/Drawer';
 import { Badge } from '@/components/ui/Badge';
 import { QueryBoundary } from '@/components/ui/QueryBoundary';
@@ -19,8 +19,9 @@ import { useAddCandidatesMutation } from '../hooks/use-add-candidates-mutation';
 import { LinkJobOpeningDialog } from './LinkJobOpeningDialog';
 import { AddCandidatesDialog } from './AddCandidatesDialog';
 import { ConcludeSelectionProcessDialog } from './ConcludeSelectionProcessDialog';
-import { SELECTION_PROCESS_STATUS_LABELS, SELECTION_PROCESS_STATUS_TONES } from '../labels';
+import { CANDIDATE_STAGE_LABELS, CANDIDATE_STAGE_TONES, SELECTION_PROCESS_STATUS_LABELS, SELECTION_PROCESS_STATUS_TONES } from '../labels';
 import { JOB_OPENING_STATUS_LABELS, JOB_OPENING_STATUS_TONES } from '@/features/job-openings/labels';
+import { SelectionProcessBoard } from './SelectionProcessBoard';
 import { ResumeModal } from '@/features/resumes/components/ResumeModal';
 import type { ResumeListItem } from '@/types/resumes';
 import type { MatchCriterionDetail } from '@/types/selection-process';
@@ -87,6 +88,7 @@ export function SelectionProcessDrawer({ processId, onClose }: SelectionProcessD
   const [isLinkJobOpen, setIsLinkJobOpen] = useState(false);
   const [isAddCandidatesOpen, setIsAddCandidatesOpen] = useState(false);
   const [isConcludeOpen, setIsConcludeOpen] = useState(false);
+  const [isBoardOpen, setIsBoardOpen] = useState(false);
   const [actionErrorMessage, setActionErrorMessage] = useState<string | null>(null);
 
   const process = selectionProcessQuery.data;
@@ -199,6 +201,14 @@ export function SelectionProcessDrawer({ processId, onClose }: SelectionProcessD
                 )}
               </button>
 
+              <button
+                onClick={() => setIsBoardOpen(true)}
+                className="flex items-center justify-center gap-2 text-sm text-accent border border-accent/30 rounded-full py-2 hover:bg-accent/5 transition"
+              >
+                <Kanban size={16} />
+                Abrir quadro do processo
+              </button>
+
               <div className="flex items-center justify-between">
                 <p className="text-sm text-muted">
                   {process.candidates.length} candidato{process.candidates.length === 1 ? '' : 's'} neste processo.
@@ -225,9 +235,10 @@ export function SelectionProcessDrawer({ processId, onClose }: SelectionProcessD
                     <span className="bg-surface-soft text-accent rounded-full p-2">
                       <User size={16} />
                     </span>
-                    <span className="flex flex-col">
+                    <span className="flex flex-col gap-1 items-start">
                       <span className="text-sm font-medium text-foreground">{entry.resume.dataJson?.fullName ?? entry.resume.fullName}</span>
                       <span className="text-xs text-muted">Adicionado em {formatDate(entry.addedAt)}</span>
+                      <Badge tone={CANDIDATE_STAGE_TONES[entry.stage]}>{CANDIDATE_STAGE_LABELS[entry.stage]}</Badge>
                     </span>
 
                     <span
@@ -276,6 +287,8 @@ export function SelectionProcessDrawer({ processId, onClose }: SelectionProcessD
           )}
         </QueryBoundary>
       </Drawer>
+
+      <SelectionProcessBoard processId={isBoardOpen ? processId : null} onClose={() => setIsBoardOpen(false)} />
 
       <ConfirmDialog
         isOpen={isCancelConfirmOpen}

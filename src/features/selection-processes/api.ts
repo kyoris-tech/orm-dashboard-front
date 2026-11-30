@@ -1,6 +1,13 @@
 import { httpClient } from '@/lib/http/client';
 import type { Paginated, PaginationParams } from '@/types/pagination';
-import type { CreateSelectionProcessInput, SelectionProcessDetail, SelectionProcessSummary } from '@/types/selection-process';
+import type {
+  CandidateHistoryItem,
+  CandidateStage,
+  CreateSelectionProcessInput,
+  SelectionProcessDetail,
+  SelectionProcessSummary,
+  UpdateCandidateInput,
+} from '@/types/selection-process';
 
 export async function getSelectionProcesses(params: PaginationParams = {}): Promise<Paginated<SelectionProcessSummary>> {
   const { data } = await httpClient.get<Paginated<SelectionProcessSummary>>('/selection-processes', { params });
@@ -44,5 +51,24 @@ export async function addCandidatesToSelectionProcess(id: string, resumeIds: str
 
 export async function linkCandidateToJobOpening(resumeId: string, jobOpeningId: string): Promise<SelectionProcessDetail> {
   const { data } = await httpClient.post<SelectionProcessDetail>('/selection-processes/link-candidate', { resumeId, jobOpeningId });
+  return data;
+}
+
+export async function updateSelectionProcessCandidate(
+  processId: string,
+  candidateId: string,
+  input: UpdateCandidateInput,
+): Promise<SelectionProcessDetail> {
+  const { data } = await httpClient.patch<SelectionProcessDetail>(`/selection-processes/${processId}/candidates/${candidateId}`, input);
+  return data;
+}
+
+export async function updateSelectionProcessStages(processId: string, stages: CandidateStage[]): Promise<SelectionProcessDetail> {
+  const { data } = await httpClient.patch<SelectionProcessDetail>(`/selection-processes/${processId}/stages`, { stages });
+  return data;
+}
+
+export async function getCandidateHistory(resumeId: string): Promise<CandidateHistoryItem[]> {
+  const { data } = await httpClient.get<CandidateHistoryItem[]>(`/selection-processes/candidate-history/${resumeId}`);
   return data;
 }

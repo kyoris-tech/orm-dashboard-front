@@ -23,6 +23,10 @@ export interface ResumeAiData {
   email?: string;
   phones?: string[];
   summary?: string;
+  role?: string;
+  driverLicense?: string[];
+  availability?: string;
+  salaryExpectation?: number;
   skills?: string[];
   qualifications?: string;
   experience?: ResumeExperience[];
