@@ -8,6 +8,11 @@ import { Text } from '@/components/ui/Text';
 import { formatDate } from '@/lib/utils/date';
 import { useRecruitmentMetricsQuery } from '../hooks/use-recruitment-metrics-query';
 
+function formatDays(days: number): string {
+  const text = days.toLocaleString('pt-BR', { maximumFractionDigits: 1 });
+  return `${text} ${days === 1 ? 'dia' : 'dias'}`;
+}
+
 export function RecruitmentMetricsSection() {
   const recruitmentMetricsQuery = useRecruitmentMetricsQuery();
 
@@ -36,7 +41,7 @@ export function RecruitmentMetricsSection() {
       </Text>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        <StatCard label="Processos seletivos abertos" value={String(metrics.totalProcesses)} icon={ListChecks} />
+        <StatCard label="Processos seletivos (total)" value={String(metrics.totalProcesses)} icon={ListChecks} />
         <StatCard
           label="Taxa de conversão (contratações)"
           value={metrics.conversionRate === null ? 'N/A' : `${metrics.conversionRate}%`}
@@ -44,7 +49,7 @@ export function RecruitmentMetricsSection() {
         />
         <StatCard
           label="Tempo médio até a contratação"
-          value={metrics.averageTimeToHireDays === null ? 'N/A' : `${metrics.averageTimeToHireDays} dia(s)`}
+          value={metrics.averageTimeToHireDays === null ? 'N/A' : formatDays(metrics.averageTimeToHireDays)}
           icon={Clock}
         />
         <StatCard

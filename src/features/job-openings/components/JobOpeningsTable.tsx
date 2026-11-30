@@ -43,7 +43,10 @@ const columns = [
   columnHelper.accessor('visibility', {
     header: 'Visibilidade',
     cell: (info) => (
-      <Badge tone={JOB_OPENING_VISIBILITY_TONES[info.getValue()]}>{JOB_OPENING_VISIBILITY_LABELS[info.getValue()]}</Badge>
+      <Badge tone={JOB_OPENING_VISIBILITY_TONES[info.getValue()]}>
+        {JOB_OPENING_VISIBILITY_LABELS[info.getValue()]}
+        {info.getValue() === 'PRIVATE' && info.row.original.hasAccessCode ? ' · com código' : ''}
+      </Badge>
     ),
   }),
   columnHelper.accessor('status', {

@@ -51,8 +51,17 @@ export function ImportSection({ isAdmin }: ManualContentProps) {
         <li>Experiências, com empresa, período e responsabilidades</li>
         <li>Formação acadêmica e cursos</li>
         <li>Idiomas, com o nível quando informado</li>
-        <li>Cidade e estado</li>
+        <li>Cidade, estado e bairro</li>
+        <li>Categorias da CNH</li>
+        <li>Disponibilidade declarada (por exemplo, &ldquo;imediata&rdquo; ou &ldquo;turno noturno&rdquo;)</li>
+        <li>Pretensão salarial, quando informada</li>
       </ul>
+
+      <p>
+        As habilidades conhecidas são <strong>padronizadas</strong>: &ldquo;ReactJS&rdquo; e
+        &ldquo;React JS&rdquo; viram &ldquo;React&rdquo;, e repetições são removidas. O que a Orm não
+        reconhece fica como o candidato escreveu.
+      </p>
 
       <ManualCallout tone="warning" title="Atenção">
         <p>
@@ -76,6 +85,30 @@ export function ImportSection({ isAdmin }: ManualContentProps) {
           de descartá-lo. Muitas vezes o currículo é bom e só o arquivo estava ruim.
         </p>
       </ManualCallout>
+
+      <h3>Vários arquivos de uma vez</h3>
+
+      <p>
+        Ao importar vários currículos, a tela mostra quantos já foram processados do total e quantos
+        deram erro. Fique na página até terminar.
+      </p>
+
+      <ManualCallout tone="warning" title="Se o sistema reiniciar no meio">
+        <p>
+          Os arquivos são processados enquanto o sistema está no ar. Se ele reiniciar durante o envio, o
+          lote para e, depois de 15 minutos sem andar, o que não foi lido aparece como erro. Basta
+          importar de novo esses arquivos.
+        </p>
+      </ManualCallout>
+
+      <h3>Candidato e currículo não são a mesma coisa</h3>
+
+      <p>
+        A Orm junta os currículos da <strong>mesma pessoa</strong> pelo e-mail: se alguém envia uma
+        versão nova, ela passa a ser outro currículo do mesmo candidato, e o histórico em vagas
+        anteriores continua junto. Currículos sem e-mail não podem ser juntados, então cada um vira um
+        candidato.
+      </p>
 
       <h3>Últimas importações</h3>
 

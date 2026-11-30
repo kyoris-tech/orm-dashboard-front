@@ -15,6 +15,7 @@ export interface JobOpeningSummary {
   status: JobOpeningStatus;
   visibility: JobOpeningVisibility;
   publicCode: string;
+  hasAccessCode: boolean;
   createdAt: string;
   _count: {
     selectionProcesses: number;
@@ -40,6 +41,8 @@ export interface CreateJobOpeningInput {
   workModel: WorkModel;
   contractType: ContractType;
   visibility: JobOpeningVisibility;
+  /** Só vale para vagas privadas. Em edição: omitido mantém o código atual e null remove. */
+  accessCode?: string | null;
   salaryRange?: string;
   requirements: string[];
   differentials: string[];

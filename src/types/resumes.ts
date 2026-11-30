@@ -15,6 +15,7 @@ export interface ResumeEducation {
 export interface ResumeLocation {
   city?: string;
   state?: string;
+  neighborhood?: string;
 }
 
 export interface ResumeAiData {
@@ -22,6 +23,10 @@ export interface ResumeAiData {
   email?: string;
   phones?: string[];
   summary?: string;
+  role?: string;
+  driverLicense?: string[];
+  availability?: string;
+  salaryExpectation?: number;
   skills?: string[];
   qualifications?: string;
   experience?: ResumeExperience[];
@@ -52,7 +57,14 @@ export interface BulkUploadStatus {
   done: boolean;
 }
 
+export interface ResumeCandidateConsent {
+  consentGivenAt: string | null;
+  consentVersion: string | null;
+}
+
 export interface ResumeListItem extends ResumeSummary {
+  /** Presente nos detalhes de um processo seletivo. */
+  candidate?: ResumeCandidateConsent | null;
   compatibility: number;
   confidence?: number | null;
   processingMs?: number | null;
@@ -77,6 +89,10 @@ export interface ResumeSearchFilters {
   city?: string;
   degree?: string;
   languages?: string;
+  neighborhood?: string;
+  salaryMax?: string;
+  availability?: string;
+  cnh?: string;
   confidenceMin?: string;
   page: number;
   pageSize: number;

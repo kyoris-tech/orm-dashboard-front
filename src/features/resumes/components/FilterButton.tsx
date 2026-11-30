@@ -38,11 +38,10 @@ export function FilterButton({ label, icon, placeholder, isActive, isApplied, va
   }, [isActive, onClose]);
 
   return (
-    <div className="relative" ref={containerRef}>
+    <div className={cn('relative', isActive && 'z-50')} ref={containerRef}>
       <button
         onClick={(event) => {
           event.preventDefault();
-          event.stopPropagation();
           onClick();
         }}
         className={cn(

@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Briefcase, Trophy, UserPlus, User, XCircle } from 'lucide-react';
+import { Briefcase, Check, ChevronDown, Kanban, Trophy, UserPlus, User, X, XCircle } from 'lucide-react';
 import { Drawer } from '@/components/ui/Drawer';
 import { Badge } from '@/components/ui/Badge';
 import { QueryBoundary } from '@/components/ui/QueryBoundary';
@@ -19,10 +19,57 @@ import { useAddCandidatesMutation } from '../hooks/use-add-candidates-mutation';
 import { LinkJobOpeningDialog } from './LinkJobOpeningDialog';
 import { AddCandidatesDialog } from './AddCandidatesDialog';
 import { ConcludeSelectionProcessDialog } from './ConcludeSelectionProcessDialog';
-import { SELECTION_PROCESS_STATUS_LABELS, SELECTION_PROCESS_STATUS_TONES } from '../labels';
+import { CANDIDATE_STAGE_LABELS, CANDIDATE_STAGE_TONES, SELECTION_PROCESS_STATUS_LABELS, SELECTION_PROCESS_STATUS_TONES } from '../labels';
 import { JOB_OPENING_STATUS_LABELS, JOB_OPENING_STATUS_TONES } from '@/features/job-openings/labels';
+import { SelectionProcessBoard } from './SelectionProcessBoard';
+import { HireOutcomeSection } from './HireOutcomeSection';
 import { ResumeModal } from '@/features/resumes/components/ResumeModal';
 import type { ResumeListItem } from '@/types/resumes';
+import type { MatchCriterionDetail } from '@/types/selection-process';
+import { cn } from '@/lib/utils/cn';
+
+const CRITERION_KIND_LABELS: Record<MatchCriterionDetail['kind'], string> = {
+  requirement: 'obrigatório',
+  differential: 'diferencial',
+};
+
+function MatchExplanation({ details }: { details: MatchCriterionDetail[] }) {
+  const [isOpen, setIsOpen] = useState(false);
+  const matchedCount = details.filter((detail) => detail.matched).length;
+
+  return (
+    <div className="border-t border-border px-4 py-2">
+      <button
+        type="button"
+        onClick={() => setIsOpen((current) => !current)}
+        aria-expanded={isOpen}
+        className="flex w-full items-center justify-between gap-2 text-xs text-muted hover:text-foreground transition"
+      >
+        <span>
+          Por que essa nota? {matchedCount} de {details.length} critérios atendidos
+        </span>
+        <ChevronDown size={14} className={cn('transition-transform', isOpen && 'rotate-180')} />
+      </button>
+
+      {isOpen && (
+        <ul className="mt-2 flex flex-col gap-1.5">
+          {details.map((detail) => (
+            <li key={`${detail.kind}-${detail.term}`} className="flex items-start gap-2 text-xs">
+              {detail.matched ? (
+                <Check size={14} className="text-accent mt-0.5 shrink-0" aria-label="Atendeu" />
+              ) : (
+                <X size={14} className="text-danger mt-0.5 shrink-0" aria-label="Faltou" />
+              )}
+              <span className={detail.matched ? 'text-foreground' : 'text-muted'}>
+                {detail.term} <span className="text-muted">({CRITERION_KIND_LABELS[detail.kind]}, peso {detail.weight})</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
 
 export interface SelectionProcessDrawerProps {
   processId: string | null;
@@ -42,6 +89,7 @@ export function SelectionProcessDrawer({ processId, onClose }: SelectionProcessD
   const [isLinkJobOpen, setIsLinkJobOpen] = useState(false);
   const [isAddCandidatesOpen, setIsAddCandidatesOpen] = useState(false);
   const [isConcludeOpen, setIsConcludeOpen] = useState(false);
+  const [isBoardOpen, setIsBoardOpen] = useState(false);
   const [actionErrorMessage, setActionErrorMessage] = useState<string | null>(null);
 
   const process = selectionProcessQuery.data;
@@ -154,6 +202,16 @@ export function SelectionProcessDrawer({ processId, onClose }: SelectionProcessD
                 )}
               </button>
 
+              <button
+                onClick={() => setIsBoardOpen(true)}
+                className="flex items-center justify-center gap-2 text-sm text-accent border border-accent/30 rounded-full py-2 hover:bg-accent/5 transition"
+              >
+                <Kanban size={16} />
+                Abrir quadro do processo
+              </button>
+
+              {process.status === 'CONCLUDED' && process.selectedResume && <HireOutcomeSection process={process} />}
+
               <div className="flex items-center justify-between">
                 <p className="text-sm text-muted">
                   {process.candidates.length} candidato{process.candidates.length === 1 ? '' : 's'} neste processo.
@@ -172,17 +230,18 @@ export function SelectionProcessDrawer({ processId, onClose }: SelectionProcessD
 
               <div className="flex flex-col gap-3">
                 {process.candidates.map((entry) => (
+                  <div key={entry.id} className="border border-border rounded-xl overflow-hidden">
                   <button
-                    key={entry.id}
                     onClick={() => setSelectedResume(entry.resume)}
-                    className="flex items-center gap-3 text-left border border-border rounded-xl px-4 py-3 hover:bg-surface-soft transition"
+                    className="flex w-full items-center gap-3 text-left px-4 py-3 hover:bg-surface-soft transition"
                   >
                     <span className="bg-surface-soft text-accent rounded-full p-2">
                       <User size={16} />
                     </span>
-                    <span className="flex flex-col">
+                    <span className="flex flex-col gap-1 items-start">
                       <span className="text-sm font-medium text-foreground">{entry.resume.dataJson?.fullName ?? entry.resume.fullName}</span>
                       <span className="text-xs text-muted">Adicionado em {formatDate(entry.addedAt)}</span>
+                      <Badge tone={CANDIDATE_STAGE_TONES[entry.stage]}>{CANDIDATE_STAGE_LABELS[entry.stage]}</Badge>
                     </span>
 
                     <span
@@ -192,6 +251,9 @@ export function SelectionProcessDrawer({ processId, onClose }: SelectionProcessD
                       {entry.matchScore ?? 0}% de adesão
                     </span>
                   </button>
+
+                  {entry.matchDetails && entry.matchDetails.length > 0 && <MatchExplanation details={entry.matchDetails} />}
+                  </div>
                 ))}
               </div>
 
@@ -228,6 +290,8 @@ export function SelectionProcessDrawer({ processId, onClose }: SelectionProcessD
           )}
         </QueryBoundary>
       </Drawer>
+
+      <SelectionProcessBoard processId={isBoardOpen ? processId : null} onClose={() => setIsBoardOpen(false)} />
 
       <ConfirmDialog
         isOpen={isCancelConfirmOpen}
