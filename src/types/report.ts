@@ -24,6 +24,12 @@ export interface SourceRow {
   count: number;
 }
 
+export interface RetentionRow {
+  days: 30 | 60 | 90;
+  answered: number;
+  stayed: number;
+}
+
 export interface RecruitmentReport {
   funnel: FunnelRow[];
   byRecruiter: RecruiterRow[];
@@ -31,5 +37,6 @@ export interface RecruitmentReport {
   totals: {
     hires: number;
     avgTimeToHireDays: number | null;
+    retention: RetentionRow[];
   };
 }

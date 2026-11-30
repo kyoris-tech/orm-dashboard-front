@@ -199,7 +199,7 @@ export function PublicJobOpeningView({ code }: PublicJobOpeningViewProps) {
               <h1 className="md:text-3xl text-2xl font-bold text-center mb-4 text-foreground">Envie seu currículo</h1>
               <p className="text-center text-muted text-sm mb-8">Formatos aceitos: PDF e Word — até 25MB.</p>
 
-              <PublicApplyArea code={code} accessCode={accessCode} />
+              <PublicApplyArea code={code} accessCode={accessCode} companyName={jobOpening.companyName} />
             </>
           ) : (
             <div className="bg-surface-soft border border-border rounded-xl p-6 text-center">

@@ -13,6 +13,7 @@ export const queryKeys = {
     all: ['selection-processes'] as const,
     list: (params: PaginationParams = {}) => [...queryKeys.selectionProcesses.all, 'list', params] as const,
     detail: (id: string) => [...queryKeys.selectionProcesses.all, 'detail', id] as const,
+    candidateEvents: (processId: string, candidateId: string) => [...queryKeys.selectionProcesses.all, 'candidate-events', processId, candidateId] as const,
     candidateHistory: (resumeId: string) => [...queryKeys.selectionProcesses.all, 'candidate-history', resumeId] as const,
   },
   jobOpenings: {

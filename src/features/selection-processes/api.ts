@@ -1,7 +1,9 @@
 import { httpClient } from '@/lib/http/client';
 import type { Paginated, PaginationParams } from '@/types/pagination';
 import type {
+  CandidateEvent,
   CandidateHistoryItem,
+  UpdateHireOutcomeInput,
   CandidateStage,
   CreateSelectionProcessInput,
   SelectionProcessDetail,
@@ -70,5 +72,15 @@ export async function updateSelectionProcessStages(processId: string, stages: Ca
 
 export async function getCandidateHistory(resumeId: string): Promise<CandidateHistoryItem[]> {
   const { data } = await httpClient.get<CandidateHistoryItem[]>(`/selection-processes/candidate-history/${resumeId}`);
+  return data;
+}
+
+export async function getCandidateEvents(processId: string, candidateId: string): Promise<CandidateEvent[]> {
+  const { data } = await httpClient.get<CandidateEvent[]>(`/selection-processes/${processId}/candidates/${candidateId}/events`);
+  return data;
+}
+
+export async function updateHireOutcome(processId: string, input: UpdateHireOutcomeInput): Promise<SelectionProcessSummary> {
+  const { data } = await httpClient.patch<SelectionProcessSummary>(`/selection-processes/${processId}/hire-outcome`, input);
   return data;
 }

@@ -14,6 +14,7 @@ export function useUpdateCandidateMutation(processId: string) {
     onSuccess: (detail) => {
       queryClient.setQueryData(queryKeys.selectionProcesses.detail(processId), detail);
       queryClient.invalidateQueries({ queryKey: [...queryKeys.selectionProcesses.all, 'candidate-history'] });
+      queryClient.invalidateQueries({ queryKey: [...queryKeys.selectionProcesses.all, 'candidate-events'] });
     },
   });
 }

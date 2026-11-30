@@ -14,6 +14,7 @@ import { extractErrorMessage } from '@/lib/utils/error';
 import { useSessionUser } from '@/context/SessionProvider';
 import { useUpdateCandidateMutation } from '../hooks/use-update-candidate-mutation';
 import { useCandidateHistoryQuery } from '../hooks/use-candidate-history-query';
+import { useCandidateEventsQuery } from '../hooks/use-candidate-events-query';
 import {
   CANDIDATE_OUTCOME_LABELS,
   CANDIDATE_OUTCOME_TONES,
@@ -76,6 +77,7 @@ function CandidateDetailForm({
   const session = useSessionUser();
   const updateCandidateMutation = useUpdateCandidateMutation(processId);
   const historyQuery = useCandidateHistoryQuery(entry.resumeId);
+  const eventsQuery = useCandidateEventsQuery(processId, entry.id);
 
   const [stage, setStage] = useState<CandidateStage>(entry.stage);
   const [notes, setNotes] = useState(entry.notes ?? '');
@@ -91,6 +93,7 @@ function CandidateDetailForm({
   const email = entry.resume.dataJson?.email;
   const whatsappNumber = toWhatsappNumber(entry.resume.dataJson?.phones?.[0]);
   const companyName = session?.companyName ?? 'nossa empresa';
+  const consentGivenAt = entry.resume.candidate?.consentGivenAt ?? null;
 
   function handleSubmit(event: React.FormEvent) {
     event.preventDefault();
@@ -140,6 +143,12 @@ function CandidateDetailForm({
           </div>
           <Badge tone={CANDIDATE_STAGE_TONES[entry.stage]}>{CANDIDATE_STAGE_LABELS[entry.stage]}</Badge>
         </div>
+
+        <p className="text-xs text-muted -mt-3">
+          {consentGivenAt
+            ? `Consentimento LGPD aceito em ${dayjs(consentGivenAt).format('DD/MM/YYYY [às] HH:mm')} (candidatura pelo link público).`
+            : 'Sem registro de consentimento: currículo importado pela equipe.'}
+        </p>
 
         <form id={formId} onSubmit={handleSubmit} className="flex flex-col gap-5">
           <fieldset disabled={isReadOnly} className="flex flex-col gap-5 min-w-0">
@@ -204,6 +213,29 @@ function CandidateDetailForm({
             </div>
           </fieldset>
         </form>
+
+        <div className="flex flex-col gap-3">
+          <p className="text-sm font-medium text-foreground">Linha do tempo</p>
+
+          {eventsQuery.isLoading ? (
+            <p className="text-xs text-muted">Carregando...</p>
+          ) : (eventsQuery.data ?? []).length === 0 ? (
+            <p className="text-xs text-muted">Nenhum evento registrado.</p>
+          ) : (
+            <ol className="flex flex-col gap-2 border-l border-border pl-4">
+              {(eventsQuery.data ?? []).map((event) => (
+                <li key={event.id} className="text-xs text-foreground">
+                  <span className="text-muted">{dayjs(event.createdAt).format('DD/MM/YYYY HH:mm')}</span>
+                  {' · '}
+                  {event.type === 'ADDED'
+                    ? `Entrou no processo${event.toStage ? ` em ${CANDIDATE_STAGE_LABELS[event.toStage]}` : ''}`
+                    : `${event.fromStage ? CANDIDATE_STAGE_LABELS[event.fromStage] : '—'} → ${event.toStage ? CANDIDATE_STAGE_LABELS[event.toStage] : '—'}`}
+                  {event.performedByName ? <span className="text-muted"> ({event.performedByName})</span> : null}
+                </li>
+              ))}
+            </ol>
+          )}
+        </div>
 
         <div className="flex flex-col gap-3">
           <p className="text-sm font-medium text-foreground">Mensagens prontas</p>

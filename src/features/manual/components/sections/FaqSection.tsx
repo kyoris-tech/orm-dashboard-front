@@ -34,6 +34,39 @@ const SHARED_ITEMS: ManualFaqItem[] = [
   },
 ];
 
+const PROCESS_ITEMS: ManualFaqItem[] = [
+  {
+    question: 'Como vejo por que um candidato ficou com aquela nota?',
+    answer:
+      'No painel do processo, clique em “Por que essa nota?” abaixo do candidato. A lista mostra cada requisito e diferencial da vaga, com o peso, e marca o que ele atendeu e o que faltou.',
+  },
+  {
+    question: 'O lembrete da entrevista não chegou por e-mail nem por WhatsApp.',
+    answer:
+      'A Orm não envia lembretes sozinha: ele aparece como uma faixa no topo do quadro quando o horário se aproxima, e só se a página estiver aberta. Para avisar o candidato, use as mensagens prontas do convite.',
+  },
+  {
+    question: 'Como sei quando e por quem um candidato mudou de etapa?',
+    answer:
+      'Abra o candidato no quadro e veja a Linha do tempo. Ela mostra a entrada no processo e cada mudança de etapa, com data, hora e quem fez.',
+  },
+  {
+    question: 'Não consigo mexer em um candidato nem mover o cartão.',
+    answer:
+      'O processo provavelmente está concluído, fechado ou cancelado. Nesses casos o quadro abre só para leitura.',
+  },
+  {
+    question: 'Um candidato pediu para apagar os dados dele.',
+    answer:
+      'Se ele se candidatou pelo link da vaga, ele recebeu na hora um link de exclusão e pode apagar sozinho. Se perdeu o link, peça a um administrador, que usa a exclusão permanente do currículo.',
+  },
+  {
+    question: 'Importei o mesmo candidato duas vezes e ele não duplicou.',
+    answer:
+      'A Orm junta os currículos pela mesma pessoa, pelo e-mail. A versão nova vira outro currículo do mesmo candidato, e o histórico continua junto. Sem e-mail, não dá para juntar.',
+  },
+];
+
 const RECRUITER_ITEMS: ManualFaqItem[] = [
   {
     question: 'Não consigo importar: aparece aviso de limite.',
@@ -76,5 +109,5 @@ const ADMIN_ITEMS: ManualFaqItem[] = [
 ];
 
 export function FaqSection({ isAdmin }: ManualContentProps) {
-  return <ManualFaq items={[...SHARED_ITEMS, ...(isAdmin ? ADMIN_ITEMS : RECRUITER_ITEMS)]} />;
+  return <ManualFaq items={[...SHARED_ITEMS, ...PROCESS_ITEMS, ...(isAdmin ? ADMIN_ITEMS : RECRUITER_ITEMS)]} />;
 }

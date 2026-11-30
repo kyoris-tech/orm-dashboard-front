@@ -57,7 +57,14 @@ export interface BulkUploadStatus {
   done: boolean;
 }
 
+export interface ResumeCandidateConsent {
+  consentGivenAt: string | null;
+  consentVersion: string | null;
+}
+
 export interface ResumeListItem extends ResumeSummary {
+  /** Presente nos detalhes de um processo seletivo. */
+  candidate?: ResumeCandidateConsent | null;
   compatibility: number;
   confidence?: number | null;
   processingMs?: number | null;

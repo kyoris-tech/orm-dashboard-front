@@ -26,15 +26,17 @@ export function PlansSection({ isAdmin }: ManualContentProps) {
 
       <ManualCallout tone="warning" title="A cota de currículos é mensal">
         <p>
-          Ela zera no começo de cada mês. Se a importação for recusada por limite, ou você aguarda a
+          Ela zera à meia-noite de Brasília no primeiro dia de cada mês. Se a importação for recusada por limite, ou você aguarda a
           virada do mês, ou {isAdmin ? 'troca o plano da empresa' : 'fala com o administrador sobre upgrade'}.
         </p>
       </ManualCallout>
 
       <ManualCallout title="Onde acompanhar">
         <p>
-          O consumo atual do plano — usuários e currículos do mês — fica visível no sistema, então dá
-          para perceber que a cota está no fim antes de ela acabar.
+          O consumo atual do plano — usuários e currículos do mês — aparece no topo do bloco{' '}
+          <strong>Resultado das contratações</strong>, em Relatórios, então dá para perceber que a cota
+          está no fim antes de ela acabar. Os relatórios avançados e o PDF por vaga dependem do recurso{' '}
+          <strong>Relatórios</strong> do plano.
           {isAdmin ? ' Em Administração → Empresas você troca o plano de qualquer empresa.' : ''}
         </p>
       </ManualCallout>

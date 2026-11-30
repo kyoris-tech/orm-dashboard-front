@@ -25,6 +25,10 @@ export interface SelectionProcessSummary {
   closedAt: string | null;
   cancelledAt: string | null;
   concludedAt: string | null;
+  /** Pós-contratação. Nulo = ainda não informado. */
+  stayed30Days: boolean | null;
+  stayed60Days: boolean | null;
+  stayed90Days: boolean | null;
   stages: CandidateStage[];
   jobOpening: SelectionProcessJobOpeningRef | null;
   selectedResume: SelectionProcessSelectedResumeRef | null;
@@ -90,4 +94,19 @@ export interface CandidateHistoryItem {
   rejectionReason: string | null;
   outcome: CandidateOutcome;
   addedAt: string;
+}
+
+export interface UpdateHireOutcomeInput {
+  stayed30Days?: boolean | null;
+  stayed60Days?: boolean | null;
+  stayed90Days?: boolean | null;
+}
+
+export interface CandidateEvent {
+  id: string;
+  type: 'ADDED' | 'STAGE_CHANGED';
+  fromStage: CandidateStage | null;
+  toStage: CandidateStage | null;
+  performedByName: string | null;
+  createdAt: string;
 }

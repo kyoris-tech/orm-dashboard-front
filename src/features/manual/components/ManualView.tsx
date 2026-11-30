@@ -11,6 +11,7 @@ const PROSE_CLASSES = [
   '[&_ul]:mb-5 [&_ul]:max-w-[66ch] [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:text-foreground',
   '[&_li]:mb-2 [&_li]:leading-relaxed',
   '[&_h3]:mt-8 [&_h3]:mb-3 [&_h3]:text-xl [&_h3]:font-semibold [&_h3]:text-foreground',
+  '[&_h4]:mt-6 [&_h4]:mb-2 [&_h4]:text-base [&_h4]:font-semibold [&_h4]:text-foreground',
   '[&_strong]:font-semibold',
 ].join(' ');
 

@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { FileDown, Timer, Trophy } from 'lucide-react';
+import { FileDown, Timer, Trophy, UserCheck } from 'lucide-react';
 import { StatCard } from '@/components/ui/StatCard';
 import { RankedBarChart } from '@/components/ui/charts/RankedBarChart';
 import { Text } from '@/components/ui/Text';
@@ -18,6 +18,14 @@ const SOURCE_LABELS: Record<ResumeSource, string> = {
   PUBLIC_LINK: 'Link público da vaga',
   WHATSAPP: 'WhatsApp',
 };
+
+function formatRetention(row: { answered: number; stayed: number } | undefined): string {
+  if (!row || row.answered === 0) {
+    return '—';
+  }
+
+  return `${Math.round((row.stayed / row.answered) * 100)}% (${row.stayed} de ${row.answered})`;
+}
 
 function formatDays(days: number | null): string {
   if (days === null) {
@@ -73,9 +81,10 @@ export function AdvancedReportsSection() {
 
       <PlanUsageCard />
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <StatCard label="Contratações" value={String(totals.hires)} icon={Trophy} />
         <StatCard label="Tempo médio até contratar" value={formatDays(totals.avgTimeToHireDays)} icon={Timer} />
+        <StatCard label="Contratados que ficaram 90 dias" value={formatRetention(totals.retention.find((row) => row.days === 90))} icon={UserCheck} />
       </div>
 
       <div className="bg-surface border border-border rounded-2xl p-6">
@@ -136,8 +145,8 @@ export function AdvancedReportsSection() {
         )}
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="bg-surface border border-border rounded-2xl p-6">
+      <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
+        <div className="bg-surface border border-border rounded-2xl p-6 lg:col-span-3">
           <Text variant="subtitle" className="mb-4">
             Tempo até contratar por recrutador
           </Text>
@@ -170,7 +179,7 @@ export function AdvancedReportsSection() {
           )}
         </div>
 
-        <div className="bg-surface border border-border rounded-2xl p-6">
+        <div className="bg-surface border border-border rounded-2xl p-6 lg:col-span-2">
           <Text variant="subtitle" className="mb-4">
             Origem dos candidatos
           </Text>

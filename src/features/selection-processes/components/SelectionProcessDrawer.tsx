@@ -22,6 +22,7 @@ import { ConcludeSelectionProcessDialog } from './ConcludeSelectionProcessDialog
 import { CANDIDATE_STAGE_LABELS, CANDIDATE_STAGE_TONES, SELECTION_PROCESS_STATUS_LABELS, SELECTION_PROCESS_STATUS_TONES } from '../labels';
 import { JOB_OPENING_STATUS_LABELS, JOB_OPENING_STATUS_TONES } from '@/features/job-openings/labels';
 import { SelectionProcessBoard } from './SelectionProcessBoard';
+import { HireOutcomeSection } from './HireOutcomeSection';
 import { ResumeModal } from '@/features/resumes/components/ResumeModal';
 import type { ResumeListItem } from '@/types/resumes';
 import type { MatchCriterionDetail } from '@/types/selection-process';
@@ -208,6 +209,8 @@ export function SelectionProcessDrawer({ processId, onClose }: SelectionProcessD
                 <Kanban size={16} />
                 Abrir quadro do processo
               </button>
+
+              {process.status === 'CONCLUDED' && process.selectedResume && <HireOutcomeSection process={process} />}
 
               <div className="flex items-center justify-between">
                 <p className="text-sm text-muted">

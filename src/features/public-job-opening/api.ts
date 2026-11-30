@@ -12,11 +12,23 @@ export async function getPublicJobOpening(code: string, accessCode?: string): Pr
   return data;
 }
 
-export async function applyToPublicJobOpening(code: string, file: File, accessCode?: string): Promise<void> {
+export interface ApplyResult {
+  /** Token para o candidato apagar os próprios dados. Só vem na resposta da candidatura. */
+  deletionToken: string | null;
+}
+
+export async function applyToPublicJobOpening(code: string, file: File, accessCode?: string): Promise<ApplyResult> {
   const formData = new FormData();
   formData.append('file', file);
+  formData.append('consent', 'true');
 
-  await httpClient.post(`/public/job-openings/${code}/apply`, formData, {
+  const { data } = await httpClient.post<ApplyResult>(`/public/job-openings/${code}/apply`, formData, {
     headers: { 'Content-Type': 'multipart/form-data', ...accessCodeHeaders(accessCode) },
   });
+
+  return data;
+}
+
+export async function eraseCandidateData(token: string): Promise<void> {
+  await httpClient.post('/public/candidates/erase', { token });
 }
