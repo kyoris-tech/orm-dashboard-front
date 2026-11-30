@@ -56,7 +56,9 @@ export function JobOpeningsSection() {
       <ManualCallout title="Requisitos e diferenciais fazem mais do que informar">
         <p>
           Eles alimentam o cálculo de aderência das candidaturas. Quando alguém se inscreve pelo
-          link, a Orm compara o currículo com essas listas e já mostra o percentual.
+          link, a Orm compara o currículo com essas listas e já mostra o percentual. Requisitos e
+          diferenciais têm o mesmo peso: cada item atendido conta igual, então o percentual é a
+          fração de itens da lista (requisitos + diferenciais) que o currículo atende.
         </p>
       </ManualCallout>
 
@@ -72,7 +74,7 @@ export function JobOpeningsSection() {
           ['Link direto funciona', 'Sim', 'Sim'],
           ['Aparece na vitrine de vagas do site', 'Sim', 'Não'],
           ['Pode ser encontrada no Google', 'Sim', 'Não'],
-          ['Quem pode se candidatar', 'Qualquer pessoa', 'Só quem recebeu o link'],
+          ['Quem pode se candidatar', 'Qualquer pessoa', 'Só quem recebeu o link (e o código, se houver)'],
         ]}
       />
 
@@ -82,11 +84,19 @@ export function JobOpeningsSection() {
         quiser o máximo de alcance.
       </p>
 
-      <ManualCallout tone="warning" title="Privada não é protegida por senha">
+      <ManualCallout title="Código de acesso (opcional)">
         <p>
-          A vaga privada fica fora da vitrine e fora das buscas, mas qualquer pessoa com o link
-          consegue abrir e se candidatar. Se o link for repassado, não há como impedir o envio —
-          nesse caso, cancele a vaga e crie outra.
+          Na vaga privada, você pode definir um <strong>código de acesso</strong>. Quem abrir o link
+          precisa digitar o código para ver a vaga e se candidatar. Envie o código por outro canal,
+          separado do link. Por segurança, o código não pode ser exibido depois de salvo: para
+          trocá-lo ou removê-lo, use <strong>Editar vaga</strong>.
+        </p>
+      </ManualCallout>
+
+      <ManualCallout tone="warning" title="Sem código, o link é a única proteção">
+        <p>
+          Se a vaga privada não tiver código, qualquer pessoa com o link consegue abrir e se
+          candidatar. Se o link for repassado, defina um código ou cancele a vaga e crie outra.
         </p>
       </ManualCallout>
 

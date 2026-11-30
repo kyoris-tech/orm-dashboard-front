@@ -7,6 +7,7 @@ export const jobOpeningFormSchema = z
     workModel: z.enum(['REMOTE', 'HYBRID', 'ONSITE']),
     contractType: z.enum(['CLT', 'PJ', 'INTERNSHIP', 'TEMPORARY']),
     visibility: z.enum(['PUBLIC', 'PRIVATE']),
+    accessCode: z.string().trim().refine((value) => value === '' || value.length >= 4, 'O código de acesso precisa ter ao menos 4 caracteres.').optional(),
     salaryMin: z.number().min(0, 'Informe um valor válido.').optional(),
     salaryMax: z.number().min(0, 'Informe um valor válido.').optional(),
     requirements: z.array(z.string()),

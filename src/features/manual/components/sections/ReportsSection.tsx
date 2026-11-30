@@ -31,6 +31,16 @@ export function ReportsSection() {
             'O que mais aparece na sua base — útil para calibrar exigências de vaga',
           ],
           ['Escolaridade dos candidatos', 'Distribuição por formação'],
+          [
+            'Taxa de conversão',
+            'Percentual de processos seletivos concluídos com um candidato escolhido, sobre o total de processos',
+          ],
+          [
+            'Tempo médio até a contratação',
+            'Dias entre a criação do processo e a conclusão com o candidato escolhido, só nos processos concluídos',
+          ],
+          ['Taxa de cancelamento', 'Percentual de processos cancelados sobre o total'],
+          ['Últimas contratações', 'Os cinco processos concluídos mais recentes, com candidato e vaga'],
         ]}
       />
 

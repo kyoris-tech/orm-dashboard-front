@@ -28,7 +28,15 @@ import { SELECTION_PROCESS_STATUS_LABELS, SELECTION_PROCESS_STATUS_TONES } from 
 import type { CreateJobOpeningInput, JobOpeningVisibility } from '@/types/job-opening';
 import { extractErrorMessage } from '@/lib/utils/error';
 
-function JobOpeningShareLink({ publicCode, visibility }: { publicCode: string; visibility: JobOpeningVisibility }) {
+function JobOpeningShareLink({
+  publicCode,
+  visibility,
+  hasAccessCode,
+}: {
+  publicCode: string;
+  visibility: JobOpeningVisibility;
+  hasAccessCode: boolean;
+}) {
   const [copied, setCopied] = useState(false);
   const shareUrl = buildJobOpeningPublicUrl(publicCode);
   const isPrivate = visibility === 'PRIVATE';
@@ -60,7 +68,9 @@ function JobOpeningShareLink({ publicCode, visibility }: { publicCode: string; v
 
       {isPrivate && (
         <p className="text-xs text-muted mt-2">
-          Esta vaga não aparece na página de vagas do site. Só quem receber este link consegue abrir e se candidatar.
+          {hasAccessCode
+            ? 'Esta vaga não aparece na página de vagas do site. Para abrir e se candidatar, é preciso do link e do código de acesso — envie o código por outro canal.'
+            : 'Esta vaga não aparece na página de vagas do site. Só quem receber este link consegue abrir e se candidatar.'}
         </p>
       )}
     </div>
@@ -122,6 +132,7 @@ export function JobOpeningDrawer({ jobOpeningId, onClose }: JobOpeningDrawerProp
                   <Badge tone={JOB_OPENING_VISIBILITY_TONES[jobOpening.visibility]} className="gap-1.5">
                     {jobOpening.visibility === 'PRIVATE' ? <Lock size={12} /> : <Globe size={12} />}
                     {JOB_OPENING_VISIBILITY_LABELS[jobOpening.visibility]}
+                    {jobOpening.visibility === 'PRIVATE' && jobOpening.hasAccessCode ? ' · com código' : ''}
                   </Badge>
                 </span>
 
@@ -136,7 +147,7 @@ export function JobOpeningDrawer({ jobOpeningId, onClose }: JobOpeningDrawerProp
                 Editar vaga
               </button>
 
-              <JobOpeningShareLink publicCode={jobOpening.publicCode} visibility={jobOpening.visibility} />
+              <JobOpeningShareLink publicCode={jobOpening.publicCode} visibility={jobOpening.visibility} hasAccessCode={jobOpening.hasAccessCode} />
 
               <div className="grid grid-cols-2 gap-4 text-sm">
                 <DetailField label="Modelo">{WORK_MODEL_LABELS[jobOpening.workModel]}</DetailField>

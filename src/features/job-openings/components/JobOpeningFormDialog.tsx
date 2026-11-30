@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useId } from 'react';
-import { Briefcase } from 'lucide-react';
+import { Briefcase, KeyRound } from 'lucide-react';
 import { Modal } from '@/components/ui/Modal';
 import { Input } from '@/components/ui/Input';
 import { CurrencyInput } from '@/components/ui/CurrencyInput';
@@ -58,8 +58,10 @@ export function JobOpeningFormDialog({ isOpen, jobOpening, isSubmitting, onSubmi
   const [form, setForm] = useState<CreateJobOpeningInput>(() => toFormState(jobOpening));
   const [salaryMin, setSalaryMin] = useState<number | undefined>(undefined);
   const [salaryMax, setSalaryMax] = useState<number | undefined>(undefined);
+  const [accessCode, setAccessCode] = useState('');
+  const [removeAccessCode, setRemoveAccessCode] = useState(false);
   const [baseline, setBaseline] = useState<CreateJobOpeningInput>(() => toFormState(jobOpening));
-  const validation = useFormValidation(jobOpeningFormSchema, { ...form, salaryMin, salaryMax });
+  const validation = useFormValidation(jobOpeningFormSchema, { ...form, accessCode: form.visibility === 'PRIVATE' ? accessCode : '', salaryMin, salaryMax });
   const [wasOpen, setWasOpen] = useState(isOpen);
 
   if (isOpen !== wasOpen) {
@@ -71,6 +73,8 @@ export function JobOpeningFormDialog({ isOpen, jobOpening, isSubmitting, onSubmi
       setBaseline(initial);
       setSalaryMin(undefined);
       setSalaryMax(undefined);
+      setAccessCode('');
+      setRemoveAccessCode(false);
       validation.reset();
     }
   }
@@ -79,7 +83,23 @@ export function JobOpeningFormDialog({ isOpen, jobOpening, isSubmitting, onSubmi
     setForm(EMPTY_FORM);
     setSalaryMin(undefined);
     setSalaryMax(undefined);
+    setAccessCode('');
+    setRemoveAccessCode(false);
     onCancel();
+  }
+
+  function resolveAccessCode(): string | null | undefined {
+    if (form.visibility !== 'PRIVATE') {
+      return undefined;
+    }
+
+    const typed = accessCode.trim();
+
+    if (typed) {
+      return typed;
+    }
+
+    return removeAccessCode ? null : undefined;
   }
 
   function handleSubmit(event: React.FormEvent) {
@@ -95,6 +115,7 @@ export function JobOpeningFormDialog({ isOpen, jobOpening, isSubmitting, onSubmi
 
     onSubmit({
       ...form,
+      accessCode: resolveAccessCode(),
       title: data.title,
       salaryRange: newSalaryRange ?? form.salaryRange,
     });
@@ -103,10 +124,14 @@ export function JobOpeningFormDialog({ isOpen, jobOpening, isSubmitting, onSubmi
       setForm(EMPTY_FORM);
       setSalaryMin(undefined);
       setSalaryMax(undefined);
+      setAccessCode('');
+      setRemoveAccessCode(false);
     }
   }
 
-  const isDirty = !isSameValue(form, baseline) || salaryMin !== undefined || salaryMax !== undefined;
+  const hasCurrentAccessCode = Boolean(jobOpening?.hasAccessCode) && jobOpening?.visibility === 'PRIVATE';
+  const isDirty =
+    !isSameValue(form, baseline) || salaryMin !== undefined || salaryMax !== undefined || accessCode !== '' || removeAccessCode;
   const { requestClose, discardDialog } = useDiscardGuard(isDirty, resetAndClose);
 
   return (
@@ -153,6 +178,36 @@ export function JobOpeningFormDialog({ isOpen, jobOpening, isSubmitting, onSubmi
           </div>
 
           <JobOpeningVisibilityPicker value={form.visibility} onChange={(visibility) => setForm((current) => ({ ...current, visibility }))} />
+
+          {form.visibility === 'PRIVATE' && (
+            <div className="flex flex-col gap-2">
+              <Input
+                label={hasCurrentAccessCode ? 'Novo código de acesso (opcional)' : 'Código de acesso (opcional)'}
+                icon={KeyRound}
+                {...validation.field('accessCode')}
+                value={accessCode}
+                onChange={(event) => {
+                  setAccessCode(event.target.value);
+                  setRemoveAccessCode(false);
+                }}
+                autoComplete="off"
+                maxLength={64}
+              />
+
+              <p className="text-xs text-muted">
+                {hasCurrentAccessCode
+                  ? 'Esta vaga já exige um código. Preencha só se quiser trocá-lo — o código atual não pode ser exibido.'
+                  : 'Se preencher, o candidato precisa do link e do código para ver a vaga e se candidatar. Envie o código por outro canal.'}
+              </p>
+
+              {hasCurrentAccessCode && accessCode === '' && (
+                <label className="flex items-center gap-2 text-xs text-foreground cursor-pointer">
+                  <input type="checkbox" checked={removeAccessCode} onChange={(event) => setRemoveAccessCode(event.target.checked)} />
+                  Remover o código (o link volta a abrir sozinho)
+                </label>
+              )}
+            </div>
+          )}
 
           {isEditing && form.salaryRange && (
             <p className="text-xs text-muted -mb-2">

@@ -6,6 +6,8 @@ import { Badge } from '@/components/ui/Badge';
 import { CONTRACT_TYPE_LABELS, JOB_OPENING_STATUS_LABELS, JOB_OPENING_STATUS_TONES, WORK_MODEL_LABELS } from '@/features/job-openings/labels';
 import { usePublicJobOpeningQuery } from '../hooks/use-public-job-opening-query';
 import { PublicApplyArea } from './PublicApplyArea';
+import { PublicAccessCodeGate } from './PublicAccessCodeGate';
+import { getAccessCodeProblem, readStoredAccessCode, storeAccessCode } from '../access-code';
 import { Spinner } from '@/components/ui/Spinner';
 
 const APPLICATION_TIPS = [
@@ -73,9 +75,36 @@ export interface PublicJobOpeningViewProps {
 }
 
 export function PublicJobOpeningView({ code }: PublicJobOpeningViewProps) {
-  const jobOpeningQuery = usePublicJobOpeningQuery(code);
+  const [accessCode, setAccessCode] = useState<string | undefined>(() =>
+    typeof window === 'undefined' ? undefined : readStoredAccessCode(code),
+  );
+  const [needsAccessCode, setNeedsAccessCode] = useState(false);
+  const jobOpeningQuery = usePublicJobOpeningQuery(code, accessCode);
   const jobOpening = jobOpeningQuery.data;
   const isOpenForApplications = jobOpening?.status === 'OPEN';
+  const accessCodeProblem = getAccessCodeProblem(jobOpeningQuery.error);
+
+  if (accessCodeProblem && !needsAccessCode) {
+    setNeedsAccessCode(true);
+  }
+
+  useEffect(() => {
+    if (jobOpening) {
+      storeAccessCode(code, accessCode);
+    } else if (accessCodeProblem === 'invalid') {
+      storeAccessCode(code, undefined);
+    }
+  }, [code, accessCode, jobOpening, accessCodeProblem]);
+
+  if (needsAccessCode && !jobOpening) {
+    return (
+      <PublicAccessCodeGate
+        problem={accessCodeProblem ?? 'invalid'}
+        isChecking={jobOpeningQuery.isFetching}
+        onSubmit={setAccessCode}
+      />
+    );
+  }
 
   if (jobOpeningQuery.isLoading) {
     return <Spinner size={32} className="h-[50vh] w-full" />;
@@ -170,7 +199,7 @@ export function PublicJobOpeningView({ code }: PublicJobOpeningViewProps) {
               <h1 className="md:text-3xl text-2xl font-bold text-center mb-4 text-foreground">Envie seu currículo</h1>
               <p className="text-center text-muted text-sm mb-8">Formatos aceitos: PDF e Word — até 25MB.</p>
 
-              <PublicApplyArea code={code} />
+              <PublicApplyArea code={code} accessCode={accessCode} />
             </>
           ) : (
             <div className="bg-surface-soft border border-border rounded-xl p-6 text-center">

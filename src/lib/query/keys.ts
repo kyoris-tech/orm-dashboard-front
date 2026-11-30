@@ -42,6 +42,6 @@ export const queryKeys = {
   publicJobOpening: {
     all: ['public-job-opening'] as const,
     list: () => [...queryKeys.publicJobOpening.all, 'list'] as const,
-    detail: (code: string) => [...queryKeys.publicJobOpening.all, 'detail', code] as const,
+    detail: (code: string, accessCode?: string) => [...queryKeys.publicJobOpening.all, 'detail', code, accessCode ?? null] as const,
   },
 };

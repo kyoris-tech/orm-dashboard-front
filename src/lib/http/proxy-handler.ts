@@ -23,6 +23,8 @@ export interface ProxyOptions {
   errorMessage: string;
   query?: boolean;
   body?: boolean;
+  /** Cabeçalhos da requisição recebida que devem ser repassados ao backend. */
+  forwardHeaders?: string[];
   public?: boolean;
   respond?: (data: unknown, params: RouteParams) => unknown;
 }
@@ -54,13 +56,19 @@ async function forward(options: ProxyOptions, request: Request, params: RoutePar
   const url = typeof options.path === 'function' ? options.path(params) : options.path;
   const query = options.query ? Object.fromEntries(new URL(request.url).searchParams) : undefined;
   const data = options.body ? await request.json() : undefined;
+  const forwardedHeaders = Object.fromEntries(
+    (options.forwardHeaders ?? []).flatMap((name) => {
+      const value = request.headers.get(name);
+      return value ? [[name, value]] : [];
+    }),
+  );
 
   const response = await backendClient.request({
     method: options.method,
     url,
     data,
     params: query,
-    ...(token ? withBearerToken(token) : {}),
+    headers: { ...forwardedHeaders, ...(token ? withBearerToken(token).headers : {}) },
   });
 
   return NextResponse.json(options.respond ? options.respond(response.data, params) : response.data);

@@ -17,10 +17,11 @@ const DEFAULT_ERROR_MESSAGE = 'Falha ao enviar o currículo. Tente novamente.';
 
 export interface PublicApplyAreaProps {
   code: string;
+  accessCode?: string;
 }
 
-export function PublicApplyArea({ code }: PublicApplyAreaProps) {
-  const applyMutation = useApplyMutation(code);
+export function PublicApplyArea({ code, accessCode }: PublicApplyAreaProps) {
+  const applyMutation = useApplyMutation(code, accessCode);
 
   const [dragging, setDragging] = useState(false);
   const [file, setFile] = useState<File | null>(null);
